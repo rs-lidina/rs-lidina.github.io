@@ -210,7 +210,7 @@ if(!window.google||!google.script){
     if(j.galat)throw new Error(j.galat);return j.hasil};
   const buat=(ya,tidak)=>({withSuccessHandler:f=>buat(f,tidak),withFailureHandler:f=>buat(ya,f),
     getDashboard:()=>{minta({aksi:"data"}).then(ya,tidak)},
-    simpanPerubahan:(kode,versi,tabel)=>{minta({aksi:"simpan",kode,versi,tabel}).then(ya,tidak)}});
+    simpanPerubahan:(kode,versi,tabel,format)=>{minta({aksi:"simpan",kode,versi,tabel,format}).then(ya,tidak)}});
   window.google={script:{run:buat(()=>{},()=>{})}}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -249,7 +249,7 @@ const INM=[
   {id:"m8",kode:"M8",w:"medis",kel:"Kepatuhan standar klinis",nama:"Kepatuhan penggunaan Formularium Nasional",num:"R/ yang sesuai Formularium Nasional",den:"R/ dalam lembar resep yang diobservasi",t:80,sisa:["R/","tidak sesuai Formularium Nasional"]},
   {id:"m9",kode:"M9",w:"medis",kel:"Kepatuhan standar klinis",nama:"Kepatuhan terhadap clinical pathway",num:"Pelayanan PPA yang sesuai clinical pathway",den:"Pelayanan PPA pada clinical pathway yang diobservasi",t:80,sisa:["pelayanan PPA","tidak sesuai clinical pathway"]},
   {id:"tunggu",w:"manajerial",nama:"Waktu tunggu rawat jalan ≤ 60 menit",num:"Pasien menunggu ≤ 60 menit",den:"Pasien diobservasi",dari:["tunggu_60_menit","tunggu_diobservasi"],t:80,sisa:["pasien rawat jalan","menunggu lebih dari 60 menit"]},
-  {id:"tunda",w:"manajerial",nama:"Penundaan operasi elektif",num:"Pasien operasi elektif yang tertunda",den:"Pasien operasi elektif",t:5,kecil:1,sisa:["pasien operasi elektif","mengalami penundaan"]},
+  {id:"tunda",w:"manajerial",nama:"Penundaan operasi elektif",num:"Pasien operasi elektif yang tertunda > 1 jam",den:"Pasien operasi elektif",t:5,kecil:1,sisa:["pasien operasi elektif","mengalami penundaan"]},
   {id:"komplain",w:"manajerial",nama:"Kecepatan waktu tanggap komplain",num:"Komplain ditanggapi tepat waktu",den:"Total komplain",dari:["komplain_tepat","komplain_total"],t:80,sisa:["komplain","belum ditanggapi tepat waktu"]},
   {id:"ikm",w:"manajerial",nama:"Kepuasan pasien (IKM)",num:"Rata-rata nilai 9 unsur (skala 1–4)",den:"Dikali 25",dari:["ikm_rata_unsur"],t:76.61}];
 INM.filter(x=>!x.dari).forEach(x=>{LABEL[x.id+"_num"]=(x.kode||"Penundaan operasi")+" numerator";LABEL[x.id+"_den"]=(x.kode||"Penundaan operasi")+" denominator"});
@@ -442,8 +442,8 @@ function hitInm(x,i=m){
   if(x.id==="ikm"){num=D.ev(["f","terakhir",[["v",x.dari[0]]]],i);if(num!==null)v=num*25}
   else{if(x.dari){num=e(x.dari[0]);den=e(x.dari[1])}else if(o){num=o.num;den=o.den}if(num!==null&&den)v=num/den*100}
   return{x,num,den,...nilaiInm(x,v),bln:o?o.bln:null}}
-function nilaiInm(x,v){const mk=D.atur.batas_capaian;return{v,c:v===null?null:x.kecil?v<=0?mk:Math.min(x.t/v*100,mk):Math.min(v/x.t*100,mk),ok:v===null?null:x.kecil?v<x.t:v>=x.t-1e-9}}
-const inmTarget=x=>x.kecil?`< ${x.t}%`:x.t===100?"100%":`≥ ${g(x.t)}${x.id==="ikm"?"":"%"}`;
+function nilaiInm(x,v){const mk=D.atur.batas_capaian;return{v,c:v===null?null:x.kecil?v<=0?mk:Math.min(x.t/v*100,mk):Math.min(v/x.t*100,mk),ok:v===null?null:x.kecil?v<=x.t+1e-9:v>=x.t-1e-9}}
+const inmTarget=x=>x.kecil?`≤ ${x.t}%`:x.t===100?"100%":`≥ ${g(x.t)}${x.id==="ikm"?"":"%"}`;
 const inmNilai=h=>h.v===null?"–":f(h.v,2)+(h.x.id==="ikm"?"":"%");
 const inmNama=x=>(x.kode?x.kode+" ":"")+x.nama;
 function ringkasInm(w,i=m){const h=INM.filter(x=>x.w===w).map(x=>hitInm(x,i)),n=h.filter(a=>a.c!==null);
@@ -659,7 +659,7 @@ $("sForm").onsubmit=e=>{e.preventDefault();if(menyimpan)return;const{t,ubahan,p}
     .withFailureHandler(x=>{const s=galat(x);if(!/sudah berubah/.test(s))return batal(s);
       // Orang lain baru saja mengubah data: ambil yang terbaru, lalu minta diperiksa lagi
       google.script.run.withSuccessHandler(d=>{mulai(d);if(!D||(!kSimpan.inm&&(!K(kSimpan.id)||K(kSimpan.id).salah))){sibuk(false);return $("simpanData").close()}if(!kSimpan.inm)kSimpan=K(kSimpan.id);isiPeriode(p);batal("Data di Google Sheets baru saja diubah orang lain. Rincian di atas sudah diperbarui. Periksa lagi, lalu simpan.");ringkas()}).withFailureHandler(y=>batal(galat(y))).getDashboard()})
-    .simpanPerubahan($("sKode").value,versi,kirim)};
+    .simpanPerubahan($("sKode").value,versi,kirim,"bulan")};
 
 /* ---------- Menu Edit ---------- */
 const kol=(t,c)=>T[t].judul.indexOf(c);
@@ -731,7 +731,7 @@ function kolomBaru(){const t=$("pilihTabel").value,n=$("namaKolom").value.trim()
 function simpan(){const lama=JSON.parse(asli),kirim={};Object.keys(T).forEach(n=>{if(JSON.stringify(T[n])!==JSON.stringify(lama[n]))kirim[n]=T[n]});
   if(!$("kode").value)return kabar("Isi kode edit dulu.",true),$("kode").focus();
   $("simpan").disabled=true;$("kabar").textContent="Menyimpan…";
-  google.script.run.withSuccessHandler(d=>{mulai(d);kabar("Tersimpan ke Google Sheets. Semua pembuka tautan akan melihat perubahan ini.")}).withFailureHandler(e=>kabar(galat(e),true)).simpanPerubahan($("kode").value,versi,kirim)}
+  google.script.run.withSuccessHandler(d=>{mulai(d);kabar("Tersimpan ke Google Sheets. Semua pembuka tautan akan melihat perubahan ini.")}).withFailureHandler(e=>kabar(galat(e),true)).simpanPerubahan($("kode").value,versi,kirim,"bulan")}
 $("v-edit").addEventListener("input",e=>{const x=e.target,d=x.dataset;if(!("f"in d||"a"in d||"p"in d||"r"in d))return;const v="num"in d?angka(x.value):x.value;
   if("num"in d)x.setAttribute("aria-invalid",v!==""&&!ada(v));
   if(d.f){setKpi(d.f,v);if(d.f==="formula")try{const a=urai(v);setKpi("rumus",bahasa(a,n=>!D.kolom[n]&&K(n)?K(n).nama:label(n)).replace(/× 100$/,pilih.satuan==="%"?"× 100%":"× 100"));document.querySelector('[data-f="rumus"]').value=T.KPI.baris[pilih._i][kol("KPI","rumus")]}catch(_){}}
