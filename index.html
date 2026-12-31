@@ -99,7 +99,7 @@ details{margin-top:16px}summary{cursor:pointer;font-size:13px;color:var(--ink2)}
 .tabs{display:flex;gap:2px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .tabs button{font:500 14px/1.2 var(--font);min-height:36px;padding:6px 12px;border:0;border-radius:6px;background:none;color:var(--ink2);cursor:pointer;white-space:nowrap}
 .tabs button:hover{color:var(--ink)}.tabs button:is([aria-selected=true],[aria-pressed=true]){background:var(--sel);color:var(--ink)}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:20px}.bar label,.form label,#ctl label{font-size:13px;color:var(--ink2)}.bar select,.bar input{display:block;margin-top:6px}#per{margin-left:6px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:20px}.bar label,.form label,#ctl label{font-size:13px;color:var(--ink2)}.bar select,.bar input{display:block;margin-top:6px}#per,#tam{margin-left:6px}
 .form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px 16px;align-items:end}.form .penuh{grid-column:1/-1}.form h3{margin:12px 0 -8px}.form input,.form select,.form textarea{display:block;width:100%;margin-top:6px}
 .form #rumus,code{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:14px}#rumus{line-height:1.6;resize:vertical}.hasil{padding:12px 14px;border-radius:6px;background:var(--sel);margin:0;overflow-wrap:anywhere}.buruk{font-weight:600}.buruk::before{content:"⚠\FE0E  "}
 #tabelData input{width:104px;min-width:104px;text-align:right}#tabelData th{min-width:104px}#tabelData td{padding:6px 12px 6px 0}
@@ -119,7 +119,7 @@ details{margin-top:16px}summary{cursor:pointer;font-size:13px;color:var(--ink2)}
 footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--grid);max-width:none}footer p{max-width:90ch}
 @media(max-width:800px){.kal{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.scores{grid-template-columns:1fr 1fr}.total{grid-column:1/-1}}
-@media(max-width:600px){.br,.duo .br{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:4px 0}.br .jl{grid-column:1/-1;grid-row:2;min-height:24px}.kep .jl{grid-row:1}.br>span:first-child{padding:4px 0 2px}.br .tip,.duo .br .tip{right:0;top:0}main{padding:20px 16px 104px}h1{font-size:23px}.card{padding:18px 16px}.scores{gap:10px}.scores .card{padding:16px 14px}.num{font-size:27px}.big{font-size:52px}#menu{gap:0;justify-content:space-between}#menu button{font-size:13px;padding:12px 3px 11px}#ctl{width:100%;display:grid;grid-template-columns:1fr 1fr}#perL{display:flex;align-items:center;gap:6px;min-width:0}#per{flex:1;min-width:0;margin-left:0;padding:8px 6px}
+@media(max-width:600px){#ctl label select{display:block;width:100%;margin:4px 0 0;padding:8px 6px}.br,.duo .br{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:4px 0}.br .jl{grid-column:1/-1;grid-row:2;min-height:24px}.kep .jl{grid-row:1}.br>span:first-child{padding:4px 0 2px}.br .tip,.duo .br .tip{right:0;top:0}main{padding:20px 16px 104px}h1{font-size:23px}.card{padding:18px 16px}.scores{gap:10px}.scores .card{padding:16px 14px}.num{font-size:27px}.big{font-size:52px}#menu{gap:0;justify-content:space-between}#menu button{font-size:13px;padding:12px 3px 11px}#ctl{width:100%;display:grid;grid-template-columns:1fr 1fr}#ctl label{min-width:0}
 .pp{grid-template-columns:1fr}.ss::before{display:none}.cb{grid-template-columns:1fr;gap:4px}.cb::before{top:23px}.up{width:auto}.kout{padding:18px 16px}.kal .baris label{flex-basis:84px}.rms{gap:12px 8px}.baris{gap:8px 6px}#simpanBar{padding:16px}#fab{right:16px;bottom:16px}#mini{right:16px;top:12px;bottom:auto;max-height:calc(100vh - 92px);transform-origin:100% 0}#keadaan{padding:28px 16px}}
 /* Scroll reveal dan stagger. Mati otomatis jika pengguna memilih "kurangi gerakan" */
 @media screen and (prefers-reduced-motion:no-preference){
@@ -135,7 +135,7 @@ footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--grid);max-wid
 <a class="btn" id="lewati" href="#views">Lewati ke isi dashboard</a>
 <main id="atas" data-tujuan tabindex="-1">
 <header><div><h1>Dashboard Kinerja RS</h1><p class="muted" id="sub">Balanced Scorecard</p><p class="muted" id="segar"></p><button class="btn kecil" id="draf" hidden>Lihat perubahan yang belum disimpan</button></div>
-<div id="ctl" class="aksi"><label id="perL" hidden>Periode<select id="per"></select></label><button class="btn" id="bukaPandu" hidden>Panduan</button><button class="btn" id="reload">Muat ulang data</button><button class="btn" id="tema">Mode gelap</button></div></header>
+<div id="ctl" class="aksi"><label id="tamL" hidden>Tampilan<select id="tam"><option value="bulan">Per bulan</option><option value="triwulan">Per triwulan</option></select></label><label id="perL" hidden>Periode<select id="per"></select></label><button class="btn" id="bukaPandu" hidden>Panduan</button><button class="btn" id="reload">Muat ulang data</button><button class="btn" id="tema">Mode gelap</button></div></header>
 <div id="muat"><p class="muted" role="status" id="muatTeks" style="margin-bottom:16px">Memuat data dari Google Sheets…</p><div aria-hidden="true"><div class="scores"><div class="card total"><div class="sk" style="width:55%;height:14px"></div><div class="sk" style="width:60%;height:52px;margin:14px 0"></div><div class="sk" style="width:80%;height:12px"></div></div><div class="card"><div class="sk" style="width:55%;height:14px"></div><div class="sk" style="width:70%;height:30px;margin:14px 0"></div><div class="sk" style="width:80%;height:12px"></div></div><div class="card"><div class="sk" style="width:55%;height:14px"></div><div class="sk" style="width:70%;height:30px;margin:14px 0"></div><div class="sk" style="width:80%;height:12px"></div></div><div class="card"><div class="sk" style="width:55%;height:14px"></div><div class="sk" style="width:70%;height:30px;margin:14px 0"></div><div class="sk" style="width:80%;height:12px"></div></div><div class="card"><div class="sk" style="width:55%;height:14px"></div><div class="sk" style="width:70%;height:30px;margin:14px 0"></div><div class="sk" style="width:80%;height:12px"></div></div></div><div class="card"><div class="sk" style="width:180px;height:16px"></div><div class="sk" style="height:240px;margin-top:20px"></div></div></div></div>
 <section class="card" id="keadaan" aria-live="polite" hidden></section>
 <div class="note" id="gagalUlang" role="alert" hidden></div>
@@ -145,7 +145,7 @@ footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--grid);max-wid
 <div id="views" data-tujuan tabindex="-1">
 <div class="view" id="v-ringkasan">
 <div class="tabs" role="tablist" aria-label="Bagian Ringkasan"><button role="tab" id="t-skor" data-t="skor" aria-controls="p-skor" aria-selected="true" tabindex="0">Skor</button><button role="tab" id="t-pobo" data-t="pobo" aria-controls="p-pobo" aria-selected="false" tabindex="-1">POBO</button><button role="tab" id="t-perhatian" data-t="perhatian" aria-controls="p-perhatian" aria-selected="false" tabindex="-1">Perlu perhatian</button></div>
-<div class="panel" role="tabpanel" id="p-skor" aria-labelledby="t-skor"><section class="scores" id="scores" data-rv></section><section class="duo" id="inmSkor" aria-label="Skor INM" data-rv></section><div class="card" data-rv><h2>Skor kinerja total per triwulan</h2><div class="chart" id="cSkor"></div></div></div>
+<div class="panel" role="tabpanel" id="p-skor" aria-labelledby="t-skor"><section class="scores" id="scores" data-rv></section><section class="duo" id="inmSkor" aria-label="Skor INM" data-rv></section><div class="card" data-rv><h2>Tren skor kinerja total</h2><div class="chart" id="cSkor"></div></div></div>
 <div class="panel" role="tabpanel" id="p-pobo" aria-labelledby="t-pobo" hidden><div class="card" id="pobo" data-rv></div><div class="card" data-rv id="poboTren"><h2>Tren POBO</h2><div class="chart" id="cPobo"></div></div></div>
 <div class="panel" role="tabpanel" id="p-perhatian" aria-labelledby="t-perhatian" hidden><div class="card" data-rv><h2>Perlu perhatian</h2><ul class="list" id="attn"></ul></div></div>
 </div>
@@ -235,7 +235,7 @@ const RUMUS_BAWAAN=Object.assign(Object.create(null),{
   bor:"hari_perawatan / (jumlah_tt * hari_periode) * 100",avlos:"lama_dirawat / pasien_keluar",
   toi:"(jumlah_tt * hari_periode - hari_perawatan) / pasien_keluar",bto:"pasien_keluar / jumlah_tt * 365 / hari_periode",
   latih:"terlatih_20_jam / karyawan_akhir * 100",turnover:"karyawan_keluar / rata(karyawan_awal; karyawan_akhir) * 100",rme:"unit_rme / total_unit * 100"});
-const LABEL=Object.assign(Object.create(null),{total_pendapatan:"Total pendapatan RS (termasuk subsidi)",jumlah_tt:"Jumlah tempat tidur",hari_periode:"Hari dalam periode",hari_perawatan:"Hari perawatan (sensus harian)",lama_dirawat:"Jumlah lama dirawat (saat keluar)",pasien_keluar:"Pasien keluar (hidup + mati)",ikm_rata_unsur:"Rata-rata nilai unsur IKM (1–4)",tunggu_60_menit:"Pasien menunggu ≤ 60 menit",tunggu_diobservasi:"Pasien diobservasi",komplain_tepat:"Komplain ditanggapi tepat waktu",komplain_total:"Total komplain",karyawan_awal:"Karyawan awal tahun",karyawan_akhir:"Karyawan akhir tahun",terlatih_20_jam:"Karyawan terlatih ≥ 20 jam",unit_rme:"Unit yang memakai RME",total_unit:"Total unit layanan"});
+const LABEL=Object.assign(Object.create(null),{piutang_usaha:"Piutang dari pendapatan periode ini",total_pendapatan:"Total pendapatan RS (termasuk subsidi)",jumlah_tt:"Jumlah tempat tidur",hari_periode:"Hari dalam periode",hari_perawatan:"Hari perawatan (sensus harian)",lama_dirawat:"Jumlah lama dirawat (saat keluar)",pasien_keluar:"Pasien keluar (hidup + mati)",ikm_rata_unsur:"Rata-rata nilai unsur IKM (1–4)",tunggu_60_menit:"Pasien menunggu ≤ 60 menit",tunggu_diobservasi:"Pasien diobservasi",komplain_tepat:"Komplain ditanggapi tepat waktu",komplain_total:"Total komplain",karyawan_awal:"Karyawan awal tahun",karyawan_akhir:"Karyawan akhir tahun",terlatih_20_jam:"Karyawan terlatih ≥ 20 jam",unit_rme:"Unit yang memakai RME",total_unit:"Total unit layanan"});
 /* INM menurut PMK 30/2022. Pembagian wilayah medis dan manajerial mengikuti modul kuliah, bukan PMK.
    aman = berdimensi keselamatan, didahulukan bila pencapaiannya sama. sisa = kalimat untuk yang belum terpenuhi. */
 const INM=[
@@ -263,7 +263,13 @@ const angka=s=>{ // "1.500" dan "1.500,5" dibaca sebagai ribuan, "0,5" dan "0.5"
   const u=/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(t)?t.replace(/\./g,"").replace(",","."):t.replace(",","."),n=Number(u);
   return Number.isFinite(n)&&/^-?[\d.]+$/.test(u)?n:t};
 const tulis=v=>typeof v==="number"?String(v).replace(".",","):String(v??"");
-const WAKTU=Object.assign(Object.create(null),{lalu:"tahun lalu",sebelumnya:"triwulan lalu",kumulatif:"kumulatif",terakhir:""});
+/* Kunci periode: 202609 = bulan, 20263 = triwulan, 2026 = tahun. Data disimpan per bulan. */
+let tampilan="bulan";
+const thn=p=>p>99999?Math.floor(p/100):p>9999?Math.floor(p/10):p,sub=p=>p>99999?p%100:p%10;
+const namaPer=p=>p>99999?`${BULAN[p%100-1]} ${thn(p)}`:p>9999?`TW ${["I","II","III","IV"][p%10-1]} ${thn(p)}`:String(p);
+const kunciPer=(b,mode=tampilan)=>mode==="bulan"?b:Math.floor(b/100)*10+Math.ceil(b%100/3);
+const RATA=["jumlah_tt","ikm_rata_unsur"]; // di tampilan triwulan dirata-rata, data lain dijumlahkan
+const WAKTU=Object.assign(Object.create(null),{lalu:"tahun lalu",sebelumnya:"periode sebelumnya",kumulatif:"kumulatif",terakhir:""});
 const FUNGSI=Object.assign(Object.create(null),{min:[2,99],maks:[2,99],rata:[2,99],jumlah:[2,99],bulat:[1,2],mutlak:[1,1],jika:[3,3],lalu:[1,1],sebelumnya:[1,1],kumulatif:[1,1],terakhir:[1,1]});
 const salah=x=>{throw new Error(x)};
 function urai(teks,persen){
@@ -325,33 +331,38 @@ function hitung(T){
   kpi.forEach(k=>{k.id=String(k.id);if(byId[k.id])P.push(`Sheet KPI baris ${k._i+2}: id "${k.id}" sudah dipakai KPI lain.`);byId[k.id]=k;
     if(!PERS.some(p=>p[0]===k.perspektif))P.push(`Sheet KPI baris ${k._i+2}: perspektif "${k.perspektif}" tidak dikenal.`);
     if(!Object.hasOwn(ARAH,k.arah))k.arah="min";["target_min","target_max"].forEach(c=>k[c]=cek(k,c,"KPI"));const b=cek(k,"bobot","KPI");k.bobot=b===null?1:b});
-  // Data triwulan dan tahunan
+  // Data bulanan dan tahunan
   const peta={},semua={},kolom=Object.create(null),tahunan=[];
-  TABEL.forEach(n=>{const tw=T[n].judul.includes("triwulan");peta[n]={};if(!tw)tahunan.push(n);
-    T[n].judul.forEach(j=>{if(j&&j!=="tahun"&&j!=="triwulan"){if(kolom[j])P.push(`Kolom ${j} ada di sheet ${kolom[j]} dan ${n}. Yang dipakai dari sheet ${kolom[j]}.`);else kolom[j]=n}});
-    objek(T[n]).forEach(r=>{const o={};Object.keys(r).forEach(c=>o[c]=c==="_i"?r[c]:cek(r,c,n));if(!o.tahun||(tw&&![1,2,3,4].includes(o.triwulan)))return;
-      const k=tw?o.tahun*10+o.triwulan:o.tahun;if(peta[n][k])P.push(`Sheet ${n} baris ${r._i+2}: ${tw?"triwulan":"tahun"} ini sudah diisi di baris lain. Baris terakhir yang dipakai.`);peta[n][k]=o;if(tw)semua[k]=1})});
-  // INM: data bulanan dijumlahkan menjadi triwulan
+  const perBulan=tampilan==="bulan",B=perBulan?100:10,N=perBulan?12:4;
+  TABEL.forEach(n=>{const bl=T[n].judul.includes("bulan"),isi=peta[n]={},asli={};if(!bl)tahunan.push(n);
+    T[n].judul.forEach(j=>{if(j&&j!=="tahun"&&j!=="bulan"){if(kolom[j])P.push(`Kolom ${j} ada di sheet ${kolom[j]} dan ${n}. Yang dipakai dari sheet ${kolom[j]}.`);else kolom[j]=n}});
+    objek(T[n]).forEach(r=>{const o={};Object.keys(r).forEach(c=>o[c]=c==="_i"?r[c]:cek(r,c,n));if(!o.tahun)return;if(bl&&(!Number.isInteger(o.bulan)||o.bulan<1||o.bulan>12))return P.push(`Sheet ${n} baris ${r._i+2}: bulan harus berupa angka 1 sampai 12.`);
+      const k=bl?o.tahun*100+o.bulan:o.tahun;if(asli[k])P.push(`Sheet ${n} baris ${r._i+2}: ${bl?"bulan":"tahun"} ini sudah diisi di baris lain. Baris terakhir yang dipakai.`);asli[k]=o});
+    if(!bl||perBulan){Object.assign(isi,asli);if(bl)Object.keys(asli).forEach(k=>semua[k]=1);return}
+    // Tampilan triwulan: tiga bulan digabung. _n = jumlah bulan yang terisi untuk tiap kolom
+    Object.keys(asli).forEach(b=>{const q=kunciPer(+b),o=isi[q]??={_n:{}};semua[q]=1;Object.keys(asli[b]).forEach(c=>{const x=asli[b][c];if(c==="_i"||c==="tahun"||c==="bulan"||x===null)return;o[c]=(o[c]??0)+x;o._n[c]=(o._n[c]||0)+1})});
+    Object.values(isi).forEach(o=>RATA.forEach(c=>{if(o._n[c])o[c]/=o._n[c]}))});
+  // INM: di tampilan triwulan, tiga bulan dijumlahkan
   const inm={},bulanAda={};
   (T.INM?objek(T.INM):[]).forEach(r=>{const s=`Sheet INM baris ${r._i+2}`;if(!ada(r.tahun)||!Number.isInteger(r.bulan)||r.bulan<1||r.bulan>12)return P.push(`${s}: tahun dan bulan (1 sampai 12) harus diisi.`);
     const b=r.tahun*100+r.bulan;if(bulanAda[b])return P.push(`${s}: bulan ini sudah diisi di baris lain. Baris pertama yang dipakai.`);bulanAda[b]=1;
-    const q=r.tahun*10+Math.ceil(r.bulan/3);INM.filter(x=>!x.dari).forEach(x=>{const n=cek(r,x.id+"_num","INM"),d=cek(r,x.id+"_den","INM");if(n===null&&d===null)return;
+    const q=kunciPer(b);INM.filter(x=>!x.dari).forEach(x=>{const n=cek(r,x.id+"_num","INM"),d=cek(r,x.id+"_den","INM");if(n===null&&d===null)return;
       const l=`${s}, ${x.kode||x.nama}`;if(n===null||d===null)return P.push(`${l}: numerator dan denominator harus diisi keduanya.`);if(n>d)return P.push(`${l}: numerator lebih besar daripada denominator, jadi tidak dihitung.`);
       const o=(inm[q]??={})[x.id]??={num:0,den:0,bln:{}};o.num+=n;o.den+=d;o.bln[r.bulan]=[n,d];semua[q]=1})});
-  const urut=Object.keys(semua).map(Number).sort((a,b)=>a-b),nama=k=>`TW ${["I","II","III","IV"][k%10-1]} ${Math.floor(k/10)}`;
-  // Lingkungan rumus untuk satu triwulan
+  const urut=Object.keys(semua).map(Number).sort((a,b)=>a-b),nama=namaPer;
+  // Lingkungan rumus untuk satu periode
   const pohon=Object.create(null);let catat=null;
   const env=(k,tumpuk)=>({
-    v(n){if(n==="tahun")return Math.floor(k/10);if(n==="triwulan")return k%10;
-      const s=kolom[n];if(s){if(!tahunan.includes(s)){const r=peta[s][k];return r&&ada(r[n])?r[n]:null}
-        const y=Object.keys(peta[s]).map(Number).filter(y=>y<=Math.floor(k/10)).pop();if(!y)return null;if(catat)catat.add("data tahun "+y);return ada(peta[s][y][n])?peta[s][y][n]:null}
+    v(n){if(n==="tahun")return thn(k);if(n==="bulan")return perBulan?sub(k):sub(k)*3;if(n==="triwulan")return perBulan?Math.ceil(sub(k)/3):sub(k);
+      const s=kolom[n];if(s){if(!tahunan.includes(s)){const r=peta[s][k];if(!r||!ada(r[n]))return null;if(catat&&r._n&&r._n[n]<3&&!RATA.includes(n))catat.add(`baru ${r._n[n]} dari 3 bulan`);return r[n]}
+        const y=Object.keys(peta[s]).map(Number).filter(y=>y<=thn(k)).pop();if(!y)return null;if(catat)catat.add("data tahun "+y);return ada(peta[s][y][n])?peta[s][y][n]:null}
       if(pohon[n]){if(tumpuk.includes(n))salah("Rumus KPI saling merujuk: "+[...tumpuk,n].join(" → ")+".");return hit(pohon[n],env(k,[...tumpuk,n]))}
       salah(byId[n]?`Rumus KPI "${n}" yang dirujuk belum benar.`:`Data "${n}" tidak dikenal.`)},
     waktu(a){const e=(q)=>hit(a[2][0],env(q,tumpuk));
-      if(a[1]==="lalu")return e(k-10);if(a[1]==="sebelumnya")return e(k%10>1?k-1:k-7);
-      if(a[1]==="kumulatif"){let s=0;for(let q=k-k%10+1;q<=k;q++){const x=e(q);if(x===null)return null;s+=x}return s}
+      if(a[1]==="lalu")return e(k-B);if(a[1]==="sebelumnya")return e(sub(k)>1?k-1:k-B+N-1);
+      if(a[1]==="kumulatif"){let s=0;for(let q=thn(k)*B+1;q<=k;q++){const x=e(q);if(x===null)return null;s+=x}return s}
       for(let i=urut.length-1;i>=0;i--)if(urut[i]<=k){const x=e(urut[i]);if(x!==null){if(urut[i]!==k&&catat)catat.add("data "+nama(urut[i]));return x}}return null}});
-  const kenal=a=>jelajah(a,x=>{if(x[0]==="v"&&!kolom[x[1]]&&!byId[x[1]]&&x[1]!=="tahun"&&x[1]!=="triwulan")salah(`Data "${x[1]}" tidak dikenal.`)});
+  const kenal=a=>jelajah(a,x=>{if(x[0]==="v"&&!kolom[x[1]]&&!byId[x[1]]&&!["tahun","bulan","triwulan"].includes(x[1]))salah(`Data "${x[1]}" tidak dikenal.`)});
   kpi.forEach(k=>{try{const a=urai(k.formula);kenal(a);pohon[k.id]=a}catch(e){k.salah=e.message}});
   const nilai={},asal={};
   kpi.forEach(k=>{nilai[k.id]=[];asal[k.id]=[];urut.forEach((q,i)=>{let v=null;catat=new Set();if(!k.salah)try{v=hit(pohon[k.id],env(q,[k.id]))}catch(e){k.salah=e.message}
@@ -386,9 +397,9 @@ function skorP(p,i){const a=D.kpi.filter(k=>k.perspektif===p).map(k=>[nilaiKpi(k
 function skorT(i){let s=0,b=0;PERS.forEach(([p,,w])=>{const x=skorP(p,i),bb=D.atur.model_total==="rata"?1:D.atur[w];if(x!==null){s+=x*bb;b+=bb}});return b?s/b:null}
 const predikat=x=>{if(x===null)return"Belum dapat dinilai";const i=D.pred.findIndex(b=>x>b),p=PRED[i<0?7:i];return`${p[0]} (${p[1]})`};
 const skor=x=>x===null?"–":f(x);
-/* Perubahan dari triwulan lalu. Hijau = membaik, merah = memburuk, abu-abu = tidak dapat dinilai baik atau buruk. */
+/* Perubahan dari periode sebelumnya. Hijau = membaik, merah = memburuk, abu-abu = tidak dapat dinilai baik atau buruk. */
 const panah=(d,baik,t)=>`<span class="ubah${baik>0?" pos":baik<0?" neg":""}">${d>0?"▲":"▼"} ${t}<span class="sr">${baik>0?", membaik":baik<0?", memburuk":""}</span></span>`;
-function beda(fn){if(!m)return"Periode pertama";const a=fn(m),b=fn(m-1);if(a===null||b===null)return"Tidak ada pembanding";const d=a-b;return Math.abs(d)<.05?"Tetap dari triwulan lalu":panah(d,d,f(Math.abs(d)))+" dari triwulan lalu"}
+function beda(fn){if(!m)return"Periode pertama";const a=fn(m),b=fn(m-1);if(a===null||b===null)return"Tidak ada pembanding";const d=a-b;return Math.abs(d)<.05?`Tetap dari ${tampilan} lalu`:panah(d,d,f(Math.abs(d)))+` dari ${tampilan} lalu`}
 function bedaKpi(k,i=m){const a=val(k,i),b=i?val(k,i-1):null;if(a===null||b===null)return'<span class="muted">–</span>';const d=a-b,ds=k.satuan==="%"?1:2;if(Math.abs(d)<.5*10**-ds)return'<span class="muted">Tetap</span>';
   const jarak=x=>x<k.target_min?k.target_min-x:x>k.target_max?x-k.target_max:0,baik=k.arah==="min"?d:k.arah==="maks"?-d:punyaTarget(k)?jarak(b)-jarak(a):0;
   return panah(d,Math.abs(baik)<1e-9?0:baik,f(Math.abs(d),ds)+(k.satuan==="%"?" poin":""))}
@@ -413,7 +424,7 @@ function render(){
   document.querySelectorAll(".pilihKpi").forEach(s=>{s.innerHTML=PERS.map(([p])=>`<optgroup label="${p}">${D.kpi.filter(k=>k.perspektif===p).map(k=>`<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join("")}</optgroup>`).join("");s.value=pilih.id});
   $("warn").hidden=!D.peringatan.length;$("warn").innerHTML=`<div><b>Periksa data dan rumus</b><ul>${D.peringatan.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><button class="btn kecil" data-ke="">Buka menu Edit</button>`;
   const acuan=PERS.every(p=>D.atur[p[2]]===MODEL_BAWAAN[p[2]])&&D.pred.join(";")===MODEL_BAWAAN.batas_predikat&&D.atur.model_total==="bobot";
-  $("foot").innerHTML=`<p>Status dari persentase pencapaian terhadap target: Hijau = minimal ${g(D.atur.ambang_hijau)}%, sesuai rencana; Kuning = minimal ${g(D.atur.ambang_kuning)}%, perlu perhatian; Merah = di bawahnya, perlu tindakan segera. ▲ dan ▼ menunjukkan perubahan dari triwulan lalu, hijau jika membaik dan merah jika memburuk. ${acuan?"Bobot keuangan 30 dan pelayanan 70 serta kriteria predikat diadaptasi dari PER-36/PB/2016 jo. PER-22/PB/2020; ini bukan skor resmi BLU.":"Bobot, predikat, atau model skor telah diubah dari acuan PER-36/PB/2016, jadi ini bukan skor resmi BLU."} Rumus, target, dan model skor BSC dapat diubah di menu Edit. KPI tanpa data atau target tidak dihitung dalam skor. INM ditampilkan terpisah dan tidak masuk ke skor BSC.</p>`;
+  $("foot").innerHTML=`<p>Status dari persentase pencapaian terhadap target: Hijau = minimal ${g(D.atur.ambang_hijau)}%, sesuai rencana; Kuning = minimal ${g(D.atur.ambang_kuning)}%, perlu perhatian; Merah = di bawahnya, perlu tindakan segera. ▲ dan ▼ menunjukkan perubahan dari ${tampilan} lalu, hijau jika membaik dan merah jika memburuk. ${acuan?"Bobot keuangan 30 dan pelayanan 70 serta kriteria predikat diadaptasi dari PER-36/PB/2016 jo. PER-22/PB/2020; ini bukan skor resmi BLU.":"Bobot, predikat, atau model skor telah diubah dari acuan PER-36/PB/2016, jadi ini bukan skor resmi BLU."} Rumus, target, dan model skor BSC dapat diubah di menu Edit. KPI tanpa data atau target tidak dihitung dalam skor. INM ditampilkan terpisah dan tidak masuk ke skor BSC.</p>`;
   $("sub").textContent=["Balanced Scorecard",D.atur.nama_rs,D.atur.kelompok,D.atur.keterangan_data].filter(Boolean).join(". ");
   grafik();
 }
@@ -446,12 +457,12 @@ function renderInm(){
   $("inmSkor").innerHTML=Object.keys(nama).map(w=>{const r=ringkasInm(w);return`<div class="card"><p>${nama[w]}</p>${r.rata===null?`<p class="num">–</p><p class="muted">Belum ada data untuk ${P}</p>`:`<p class="num">${r.ok} dari ${r.n.length}</p><p>indikator memenuhi standar PMK 30/2022</p><p class="muted">Rata-rata pencapaian ${f(r.rata,2)}%. Tidak masuk ke skor BSC.</p>`}<button class="btn kecil" data-inm="${w}">Lihat indikator</button></div>`}).join("");
   Object.keys(nama).forEach(w=>{const r=ringkasInm(w),jml=k=>r.n.filter(a=>warna(a.c)[0]===k).length,med=w==="medis";
     $(w+"Ring").innerHTML=`<h2>${nama[w]}, ${P}</h2>`+(r.rata===null?`<div class="kosong"><b>Belum ada data INM untuk ${P}</b><p class="muted">Isi numerator dan denominator tiap bulan di sheet INM.</p>${isiInm()}</div>`:
-      `<p class="muted">${med?"Sembilan":"Empat"} dari 13 indikator wajib RS menurut PMK 30/2022. Pembagian wilayah medis dan manajerial mengikuti modul kuliah.</p><div class="angka"><div><b>${r.ok} dari ${r.n.length}</b>memenuhi standar PMK</div><div><b>${f(r.rata,2)}%</b>rata-rata pencapaian</div><div><b>${jml("g")}</b>Hijau</div><div><b>${jml("w")}</b>Kuning</div><div><b>${jml("b")}</b>Merah</div></div>${D.atur.keterangan_inm?`<p class="muted">${esc(D.atur.keterangan_inm)}</p>`:""}`);
+      `<p class="muted">${med?"Sembilan":"Empat"} dari 13 indikator wajib RS menurut PMK 30/2022. Pembagian wilayah medis dan manajerial mengikuti modul kuliah.</p><div class="angka"><div><b>${r.ok} dari ${r.n.length}</b>memenuhi standar PMK</div><div><b>${f(r.rata,2)}%</b>rata-rata pencapaian</div><div><b>${jml("g")}</b>Hijau</div><div><b>${jml("w")}</b>Kuning</div><div><b>${jml("b")}</b>Merah</div></div>${tampilan==="bulan"?'<p class="muted">Untuk hasil tiga bulan, ganti Tampilan ke Per triwulan.</p>':""}${D.atur.keterangan_inm?`<p class="muted">${esc(D.atur.keterangan_inm)}</p>`:""}`);
     $(w+"Btg").innerHTML=batang(r.h.map(a=>({l:esc(inmNama(a.x)),c:a.c,t:`Capaian<b>${inmNilai(a)}</b>Target ${inmTarget(a.x)}`})));
     let kel="";const kolomN=med?9:8;
     $(w+"Tbl").innerHTML=`<h2>Hasil per indikator</h2><div class="scroll"><table><thead><tr>${med?"<th>Kode</th>":""}<th>Indikator</th><th class="r">Numerator</th><th class="r">Denominator</th><th class="r">Capaian</th><th class="r">Target</th><th class="r">Pencapaian</th><th>Memenuhi standar</th><th>Warna</th></tr></thead><tbody>${r.h.map(a=>{const x=a.x,kpl=x.kel&&x.kel!==kel?`<tr class="klp"><td colspan="${kolomN}">${kel=x.kel}</td></tr>`:"";
       return kpl+`<tr>${med?`<td>${x.kode}</td>`:""}<td>${esc(x.nama)}<br><span class="muted">${esc(x.num)} ${x.id==="ikm"?"× 25":"÷ "+esc(x.den.startsWith("R/")?x.den:x.den.charAt(0).toLowerCase()+x.den.slice(1))}</span></td><td class="r">${a.num===null?"–":g(a.num)}</td><td class="r">${a.den===null?"–":g(a.den)}</td><td class="r">${inmNilai(a)}</td><td class="r">${inmTarget(x)}</td><td class="r">${a.c===null?"–":f(a.c,2)+"%"}</td><td>${a.ok===null?"–":a.ok?"Ya":"Tidak"}</td><td>${a.c===null?'<span class="muted">Belum ada data</span>':cap(a.c)}</td></tr>`}).join("")}</tbody></table></div>`+
-      (()=>{const b=r.h.filter(a=>!a.x.dari),b0=(q%10-1)*3+1,ada3=[b0,b0+1,b0+2],isi=new Set(b.flatMap(a=>Object.keys(a.bln||{})));return`<details><summary>Lihat data tiap bulan</summary><div class="scroll"><table><thead><tr><th>Indikator</th>${ada3.map(z=>`<th class="r">${BULAN[z-1]}</th>`).join("")}<th class="r">Triwulan</th></tr></thead><tbody>${b.map(a=>`<tr><td>${esc(inmNama(a.x))}</td>${ada3.map(z=>{const d=a.bln&&a.bln[z];return`<td class="r">${d?`${g(d[0])} ÷ ${g(d[1])}<br><span class="muted">${d[1]?f(d[0]/d[1]*100,2)+"%":"–"}</span>`:"–"}</td>`}).join("")}<td class="r">${a.num===null?"–":`${g(a.num)} ÷ ${g(a.den)}<br><span class="muted">${inmNilai(a)}</span>`}</td></tr>`).join("")}</tbody></table></div>${med?"":'<p class="muted" style="margin-top:12px">Waktu tunggu, tanggap komplain, dan kepuasan pasien diisi per triwulan di sheet Pelanggan, sama dengan yang dipakai di BSC.</p>'}</details>${isi.size&&isi.size<3?`<p class="muted" style="margin-top:12px">Data triwulan ini baru terisi ${isi.size} dari 3 bulan.</p>`:""}`})();
+      (()=>{if(tampilan==="bulan")return"";const b=r.h.filter(a=>!a.x.dari),b0=(q%10-1)*3+1,ada3=[b0,b0+1,b0+2],isi=new Set(b.flatMap(a=>Object.keys(a.bln||{})));return`<details><summary>Lihat data tiap bulan</summary><div class="scroll"><table><thead><tr><th>Indikator</th>${ada3.map(z=>`<th class="r">${BULAN[z-1]}</th>`).join("")}<th class="r">Triwulan</th></tr></thead><tbody>${b.map(a=>`<tr><td>${esc(inmNama(a.x))}</td>${ada3.map(z=>{const d=a.bln&&a.bln[z];return`<td class="r">${d?`${g(d[0])} ÷ ${g(d[1])}<br><span class="muted">${d[1]?f(d[0]/d[1]*100,2)+"%":"–"}</span>`:"–"}</td>`}).join("")}<td class="r">${a.num===null?"–":`${g(a.num)} ÷ ${g(a.den)}<br><span class="muted">${inmNilai(a)}</span>`}</td></tr>`).join("")}</tbody></table></div>${med?"":'<p class="muted" style="margin-top:12px">Waktu tunggu, tanggap komplain, dan kepuasan pasien diisi di sheet Pelanggan, sama dengan yang dipakai di BSC.</p>'}</details>${isi.size&&isi.size<3?`<p class="muted" style="margin-top:12px">Data triwulan ini baru terisi ${isi.size} dari 3 bulan.</p>`:""}`})();
     const p=r.prio,kal=a=>`<b>${esc(inmNama(a.x))}</b> (${warna(a.c)[2]}, ${f(a.c,2)}%): ${esc(alasan(a))}.`;
     $(w+"Taf").innerHTML=`<h2>Tafsiran dan prioritas</h2>`+(r.rata===null?`<p class="muted">Tafsiran muncul setelah data INM diisi.</p>`:
       `<p style="max-width:75ch">Pada ${P}, ${r.ok} dari ${r.n.length} indikator memenuhi standar PMK 30/2022. ${p.length?`Prioritas pertama adalah <b>${esc(p[0].x.nama)}</b>, karena pencapaiannya paling rendah di antara yang belum memenuhi standar, yaitu ${f(p[0].c,2)}% dengan status ${warna(p[0].c)[2]}. Artinya, ${esc(alasan(p[0]))}. `:"Pertahankan hasil ini dan tetap pantau tiap bulan. "}${p.length&&warna(r.rata)[0]==="g"?`Rata-rata pencapaian ${f(r.rata,2)}% tampak baik, tetapi menutupi ${p.length} indikator yang belum memenuhi standar.`:""}</p>`+
@@ -471,7 +482,7 @@ function gambar(el,o){
   grs.forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/>`+tk(L-8,y(v)+4,"end",g(v)));
   ts.forEach((t,i)=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(t.v)}" y2="${y(t.v)}" stroke="var(--ctl)" stroke-dasharray="3 3"/>`+(sempit?tk(L+4,y(t.v)+(ts.length>1&&!i?15:-6),"start",t.l,"tl"):""));
   const lewati=Math.ceil(46/((W-L-R)/Math.max(1,n-1)));
-  D.periode.forEach((p,i)=>{if((n-1-i)%lewati)return;const z=p.split(" ");s+=tk(x(i),H-22,"middle",z[0]+" "+z[1])+tk(x(i),H-6,"middle",z[2])});
+  D.periode.forEach((p,i)=>{if((n-1-i)%lewati)return;const z=p.split(" "),y=z.pop();s+=tk(x(i),H-22,"middle",tampilan==="bulan"?z[0].slice(0,3):z.join(" "))+tk(x(i),H-6,"middle",y)});
   let d="",on=false;vs.forEach((v,i)=>{if(v===null){on=false;return}d+=(on?"L":"M")+x(i)+" "+y(v);on=true});
   s+=`<line class="silang" y1="${T0-8}" y2="${H-B}" stroke="var(--ctl)" visibility="hidden"/><path d="${d}" fill="none" stroke="var(--data)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`+vs.map((v,i)=>v===null?"":`<circle cx="${x(i)}" cy="${y(v)}" r="${i===m?5.5:i===akhir?4:3}" fill="var(--data)" stroke="var(--surface)" stroke-width="2"/>`).join("");
   // Label langsung: nilai terakhir dan target di ujung kanan, digeser bila bertabrakan
@@ -483,7 +494,7 @@ function gambar(el,o){
   const tutup=()=>{kini=-1;tip.hidden=true;garis.setAttribute("visibility","hidden");titik.setAttribute("visibility","hidden")};
   const tunjuk=i=>{if(i===kini)return;kini=i;const v=vs[i];garis.setAttribute("visibility","visible");garis.setAttribute("x1",x(i));garis.setAttribute("x2",x(i));
     titik.setAttribute("visibility",v===null?"hidden":"visible");if(v!==null){titik.setAttribute("cx",x(i));titik.setAttribute("cy",y(v))}
-    const l=i?vs[i-1]:null,b=v===null||l===null?"":v-l;tip.innerHTML=`${D.periode[i]}<b>${v===null?"Tidak ada data":esc(o.fmt(v))}</b>${b===""?"":(Math.abs(b)<.005?"Tetap":(b>0?"▲ ":"▼ ")+g(Math.abs(b)))+" dari triwulan lalu"}${v!==null&&o.ket?`<br>${o.ket(i)}`:""}`;
+    const l=i?vs[i-1]:null,b=v===null||l===null?"":v-l;tip.innerHTML=`${D.periode[i]}<b>${v===null?"Tidak ada data":esc(o.fmt(v))}</b>${b===""?"":(Math.abs(b)<.005?"Tetap":(b>0?"▲ ":"▼ ")+g(Math.abs(b)))+` dari ${tampilan} lalu`}${v!==null&&o.ket?`<br>${o.ket(i)}`:""}`;
     tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight,kx=x(i)+14+w>W?x(i)-14-w:x(i)+14,ky=v===null?T0:y(v)-h/2;tip.style.transform=`translate(${Math.max(0,Math.min(W-w,kx))}px,${Math.max(0,Math.min(H-h,ky))}px)`};
   svg.onpointermove=svg.onpointerdown=e=>{const b=svg.getBoundingClientRect();tunjuk(n<2?0:Math.max(0,Math.min(n-1,Math.round(((e.clientX-b.left)*W/b.width-x(0))/(x(1)-x(0))))))};
   svg.onpointerleave=e=>{if(e.pointerType!=="touch")tutup()};svg.onblur=tutup;svg.onfocus=()=>{if(svg.matches(":focus-visible"))tunjuk(m)};
@@ -562,17 +573,17 @@ function hitKalk(n){
   if(!k)return o.innerHTML=kosong("Belum ada KPI","Perspektif ini belum punya KPI.","rumus","Tambah KPI");
   if(k.salah||!D.pohon[k.id])return o.innerHTML=kosong("Rumus belum benar",esc(k.salah||""),"rumus","Edit rumus");
   el.forEach(e=>{const x=isian[e.dataset.isi];e.setAttribute("aria-invalid",x!==""&&x!==undefined&&!(ada(x)&&x>=0))});
-  const b=cekIsian(el.map(e=>e.dataset.isi)),{v,ket}=hitungIsian(k),cat=[];bs.disabled=!!(b||ket||!bisaDisimpan(k).length);
+  const b=cekIsian(el.map(e=>e.dataset.isi)),{v,ket}=hitungIsian(k),cat=[];const tw=tampilan==="triwulan"&&!semuaTahunan(k);bs.disabled=!!(b||ket||tw||!bisaDisimpan(k).length);if(tw)cat.push("Data disimpan per bulan. Untuk menyimpan, ganti Tampilan ke Per bulan.");
   if(!b&&punya("total_belanja")&&I("total_belanja")!==null&&I("biaya_operasional")!==null&&I("total_belanja")<I("biaya_operasional"))cat.push("Periksa lagi: total belanja biasanya lebih besar daripada biaya operasional karena memuat investasi.");
   if(!b&&punya("hari_perawatan")&&I("jumlah_tt")&&I("hari_periode")&&I("hari_perawatan")>I("jumlah_tt")*I("hari_periode"))cat.push(`Periksa lagi: hari perawatan melebihi kapasitas (${g(I("jumlah_tt")*I("hari_periode"))} hari).`);
   o.innerHTML=`<p class="muted">Hasil ${esc(k.nama)}</p>`+(b||ket?`<p class="num big">–</p><p>${b||ket}</p>`:`<p class="num big">${f(v,2)+sat(k)}</p>${status(k,v)}${banding(k,v)}`)+cat.map(t=>`<p class="muted" style="margin-top:12px">${t}</p>`).join("")}
 
 /* ---------- Kalkulator INM ----------
-   Ke-13 indikator diisi sekaligus untuk satu bulan. Tiga indikator dari sheet Pelanggan diisi per triwulan.
+   Ke-13 indikator diisi sekaligus untuk satu bulan. Tiga indikator memakai sheet Pelanggan.
    Isian yang sudah diketik tidak ditimpa pembaruan otomatis. Isian kosong tidak ikut disimpan. */
 const inmIsi={},inmUbah=new Set;let kiBulan=null; // kiBulan = tahun * 100 + bulan
-const inmKol=x=>x.dari||[x.id+"_num",x.id+"_den"],kiTw=()=>Math.floor(kiBulan/100)*10+Math.ceil(kiBulan%100/3),namaTw=q=>`TW ${["I","II","III","IV"][q%10-1]} ${Math.floor(q/10)}`,namaBulan=b=>BULAN[b%100-1]+" "+Math.floor(b/100);
-function barisInm(t,x){const d=t[x.dari?"Pelanggan":"INM"],a=d.judul.indexOf("tahun"),w=d.judul.indexOf(x.dari?"triwulan":"bulan"),y=Math.floor(kiBulan/100),z=x.dari?kiTw()%10:kiBulan%100;return{d,a,w,y,z,b:d.baris.find(r=>r[a]===y&&r[w]===z)}}
+const inmKol=x=>x.dari||[x.id+"_num",x.id+"_den"],kiPer=()=>kunciPer(kiBulan);
+function barisInm(t,x){const d=t[x.dari?"Pelanggan":"INM"],a=d.judul.indexOf("tahun"),w=d.judul.indexOf("bulan"),y=thn(kiBulan),z=sub(kiBulan),c=d.baris.filter(r=>r[a]===y&&r[w]===z);return{d,a,w,y,z,b:x.dari?c.pop():c[0]}}
 function ambilInm(paksa){if(paksa)inmUbah.clear();INM.forEach(x=>{const{d,b}=barisInm(T,x);inmKol(x).forEach(c=>{if(!inmUbah.has(c)){const v=b&&b[d.judul.indexOf(c)];inmIsi[c]=v===undefined||v===null?"":v}})})}
 /* Hasil satu indikator dari isian. siap = lengkap dan boleh disimpan */
 function kiHitung(x){const[a,b]=inmKol(x).map(c=>inmIsi[c]),kos=v=>v===""||v===undefined,z=(ket,siap)=>({x,...nilaiInm(x,null),ket,siap:!!siap,salah:!siap&&!!ket});
@@ -582,10 +593,10 @@ function kiHitung(x){const[a,b]=inmKol(x).map(c=>inmIsi[c]),kos=v=>v===""||v===u
   if(kos(a)||kos(b))return z("Lengkapi kedua angka.");if(a>b)return z("Angka atas tidak boleh lebih besar daripada angka bawah.");if(!b)return z("Tidak ada kasus.",true);
   return{x,num:a,den:b,...nilaiInm(x,a/b*100),siap:true}}
 const kiIsian=x=>inmKol(x).map((c,i)=>`<label>${esc(i?x.den:x.num)}<input type="text" inputmode="decimal" autocomplete="off" data-inm-isi="${c}"></label>`).join("");
-$("kiDaftar").innerHTML=[["INM Wilayah Medis",x=>x.w==="medis",""],["INM Wilayah Manajerial, diisi tiap bulan",x=>x.w!=="medis"&&!x.dari,""],["INM Wilayah Manajerial, diisi tiap triwulan",x=>x.dari,'<p class="muted" id="kiTwInfo"></p>']].map(([j,s,k])=>`<h3 class="kel">${j}</h3>${k}`+INM.filter(s).map(x=>`<div class="ki" role="group" aria-label="${esc(inmNama(x))}"><div><b>${esc(inmNama(x))}</b><p class="muted">Target ${inmTarget(x)}</p></div><div class="pc">${x.id==="ikm"?kiIsian(x)+'<p class="muted">Hasilnya dikali 25</p>':kiIsian(x)}</div><div class="hs" id="kh-${x.id}"></div></div>`).join("")).join("");
+$("kiDaftar").innerHTML=[["INM Wilayah Medis",x=>x.w==="medis",""],["INM Wilayah Manajerial",x=>x.w!=="medis",'<p class="muted">Waktu tunggu, tanggap komplain, dan kepuasan pasien juga dipakai di skor perspektif Pelanggan.</p>']].map(([j,s,k])=>`<h3 class="kel">${j}</h3>${k}`+INM.filter(s).map(x=>`<div class="ki" role="group" aria-label="${esc(inmNama(x))}"><div><b>${esc(inmNama(x))}</b><p class="muted">Target ${inmTarget(x)}</p></div><div class="pc">${x.id==="ikm"?kiIsian(x)+'<p class="muted">Hasilnya dikali 25. Isi saat ada hasil survei, bulan lain memakai nilai terakhir.</p>':kiIsian(x)}</div><div class="hs" id="kh-${x.id}"></div></div>`).join("")).join("");
 function renderKInm(){
-  if(!kiBulan)kiBulan=Math.floor(D.urut[m]/10)*100+D.urut[m]%10*3;
-  const th=[...new Set(D.urut.map(u=>Math.floor(u/10)))];th.push(th[th.length-1]+1);
+  if(!kiBulan)kiBulan=tampilan==="bulan"?D.urut[m]:thn(D.urut[m])*100+sub(D.urut[m])*3;
+  const th=[...new Set(D.urut.map(thn))];th.push(th[th.length-1]+1);
   $("kiBulan").innerHTML=th.map(y=>`<optgroup label="${y}">${BULAN.map((b,i)=>`<option value="${y*100+i+1}">${b} ${y}</option>`).join("")}</optgroup>`).join("");$("kiBulan").value=kiBulan;
   ambilInm();sinkronInm()}
 function sinkronInm(asal){
@@ -593,48 +604,47 @@ function sinkronInm(asal){
   const h=INM.map(kiHitung),n=h.filter(a=>a.c!==null),sal=h.filter(a=>a.salah),pr=n.filter(a=>!a.ok).sort((a,b)=>Math.abs(a.c-b.c)>1e-6?a.c-b.c:(b.x.aman||0)-(a.x.aman||0))[0];
   h.forEach(a=>{const o=$("kh-"+a.x.id);o.innerHTML=a.c===null?`<span class="${a.salah?"buruk":"muted"}">${a.ket||"Belum diisi"}</span>`:`<b>${inmNilai(a)}</b>${cap(a.c)}<p class="muted">${a.ok?"Memenuhi standar":"Belum memenuhi standar"}</p>`;
     document.querySelectorAll(inmKol(a.x).map(c=>`[data-inm-isi="${c}"]`).join()).forEach(e=>e.setAttribute("aria-invalid",a.salah))});
-  $("kiTwInfo").textContent=`Ketiga angka ini berlaku untuk ${namaTw(kiTw())} dan juga dipakai di skor perspektif Pelanggan.`;
-  $("kiRingkas").innerHTML=n.length?`<p class="muted">Hasil ${namaBulan(kiBulan)}</p><p class="num">${n.filter(a=>a.ok).length} dari ${n.length}</p><p>indikator yang terisi memenuhi standar. Rata-rata pencapaian ${f(n.reduce((s,a)=>s+a.c,0)/n.length,2)}%.</p>${pr?`<p>Prioritas: <b>${esc(inmNama(pr.x))}</b>, pencapaian ${f(pr.c,2)}%.</p>`:""}<p class="muted" style="margin-top:6px">Menu INM menampilkan jumlah tiga bulan dalam satu triwulan, jadi angkanya dapat berbeda.</p>`:`<p><b>Belum ada angka untuk ${namaBulan(kiBulan)}</b></p><p class="muted">Isi angka tiap indikator di bawah. Hasilnya langsung muncul.</p>`;
+  $("kiRingkas").innerHTML=n.length?`<p class="muted">Hasil ${namaPer(kiBulan)}</p><p class="num">${n.filter(a=>a.ok).length} dari ${n.length}</p><p>indikator yang terisi memenuhi standar. Rata-rata pencapaian ${f(n.reduce((s,a)=>s+a.c,0)/n.length,2)}%.</p>${pr?`<p>Prioritas: <b>${esc(inmNama(pr.x))}</b>, pencapaian ${f(pr.c,2)}%.</p>`:""}${tampilan==="bulan"?"":'<p class="muted" style="margin-top:6px">Kalkulator ini menghitung satu bulan. Menu INM sedang menampilkan jumlah tiga bulan, jadi angkanya dapat berbeda.</p>'}`:`<p><b>Belum ada angka untuk ${namaPer(kiBulan)}</b></p><p class="muted">Isi angka tiap indikator di bawah. Hasilnya langsung muncul.</p>`;
   $("p-k4").querySelector('[data-ia="simpan"]').disabled=sal.length>0||!h.some(a=>a.siap);
   if(mInm())hitMiniKpi()}
 function kiKetik(e){const c=e.target.dataset.inmIsi;if(!c)return;inmIsi[c]=angka(e.target.value);inmUbah.add(c);sinkronInm(e.target)}
 $("p-k4").addEventListener("input",kiKetik);
 $("kiBulan").onchange=e=>{kiBulan=+e.target.value;ambilInm();sinkronInm()};
-$("p-k4").addEventListener("click",e=>{const a=e.target.closest("[data-ia]")?.dataset.ia;if(a==="isi"){ambilInm(true);sinkronInm()}else if(a==="kosong"){INM.flatMap(inmKol).forEach(c=>{inmIsi[c]="";inmUbah.add(c)});sinkronInm()}else if(a==="simpan")bukaSimpan({inm:true,nama:"INM "+namaBulan(kiBulan)})});
+$("p-k4").addEventListener("click",e=>{const a=e.target.closest("[data-ia]")?.dataset.ia;if(a==="isi"){ambilInm(true);sinkronInm()}else if(a==="kosong"){INM.flatMap(inmKol).forEach(c=>{inmIsi[c]="";inmUbah.add(c)});sinkronInm()}else if(a==="simpan")bukaSimpan({inm:true,nama:"INM "+namaPer(kiBulan)})});
 function terapkanInm(){const t=JSON.parse(asli),daftar=[];
   INM.filter(x=>kiHitung(x).siap).forEach(x=>{const o=barisInm(t,x),{d}=o;let{b}=o;if(!b){b=d.judul.map(()=>"");b[o.a]=o.y;b[o.w]=o.z;d.baris.push(b)}
     inmKol(x).forEach(c=>{const i=d.judul.indexOf(c);if(i<0)return;daftar.push({c,n:x.dari?"Pelanggan":"INM",lama:b[i],baru:inmIsi[c]});b[i]=inmIsi[c]})});
-  t.baru=!D.urut.includes(kiTw());return{t,daftar}}
+  t.baru=!D.urut.includes(kiPer());return{t,daftar}}
 
 /* ---------- Simpan isian Kalkulator sebagai data ----------
    Memakai kode edit dan pemeriksaan yang sama dengan menu Edit. Nilai periode lain, misalnya tahun lalu, tidak ikut disimpan. */
 let kSimpan,menyimpan=false;
 const namaKolom=a=>a[0]==="v"?a[1]:a[1]==="terakhir"&&a[2][0][0]==="v"?a[2][0][1]:null;
 function bisaDisimpan(k){const o=new Map;[...daunRumus(D.pohon[k.id],new Map)].forEach(([x,a])=>{const c=namaKolom(a);if(c&&D.kolom[c]&&(a[0]==="v"||!o.has(c)))o.set(c,x)});return[...o]} // [kolom, isian]
-const tahunan=n=>kol(n,"triwulan")<0;
-/* Isi sheet setelah disimpan. p = tahun * 10 + triwulan, atau tahun saja untuk data tahunan */
-function terapkan(k,p){const t=JSON.parse(asli),daftar=[],y=p>9999?Math.floor(p/10):p;
-  bisaDisimpan(k).forEach(([c,x])=>{const n=D.kolom[c],d=t[n],a=d.judul.indexOf("tahun"),q=d.judul.indexOf("triwulan"),i=d.judul.indexOf(c);
-    let b=d.baris.filter(r=>r[a]===y&&(q<0||r[q]===p%10)).pop();if(!b){b=d.judul.map(()=>"");b[a]=y;if(q>=0)b[q]=p%10;d.baris.push(b);t.baru=true}
+const tahunan=n=>kol(n,"bulan")<0,semuaTahunan=k=>bisaDisimpan(k).every(([c])=>tahunan(D.kolom[c]));
+/* Isi sheet setelah disimpan. p = tahun * 100 + bulan, atau tahun saja untuk data tahunan */
+function terapkan(k,p){const t=JSON.parse(asli),daftar=[],y=thn(p);
+  bisaDisimpan(k).forEach(([c,x])=>{const n=D.kolom[c],d=t[n],a=d.judul.indexOf("tahun"),q=d.judul.indexOf("bulan"),i=d.judul.indexOf(c);
+    let b=d.baris.filter(r=>r[a]===y&&(q<0||r[q]===sub(p))).pop();if(!b){b=d.judul.map(()=>"");b[a]=y;if(q>=0)b[q]=sub(p);d.baris.push(b);t.baru=true}
     daftar.push({c,n,lama:b[i],baru:isian[x]});b[i]=isian[x]});
   return{t,daftar}}
 function bukaSimpan(k){
   if(berubah())return beriKabar("Simpan atau batalkan dulu perubahan di menu Edit.");
   kSimpan=k;$("sJudul").textContent="Simpan sebagai data: "+k.nama;isiPeriode();$("sKode").value=$("kode").value;$("sPesan").textContent="";ringkas();$("simpanData").showModal()}
-function isiPeriode(pakai){if(kSimpan.inm)return $("sPer").innerHTML=`<option value="${kiTw()}">${namaBulan(kiBulan)}</option>`;const th=bisaDisimpan(kSimpan).every(([c])=>tahunan(D.kolom[c]));let o,kini;
-  if(th){const y=[...new Set(TABEL.filter(tahunan).flatMap(n=>T[n].baris.map(b=>b[kol(n,"tahun")])).filter(ada))];o=[...new Set([...y,...D.urut.map(u=>Math.floor(u/10))])].sort((a,b)=>a-b);o.push(o[o.length-1]+1);o=o.map((v,i)=>[v,"Tahun "+v+(i===o.length-1?" (baru)":"")]);kini=Math.floor(D.urut[m]/10)}
-  else{const u=D.urut[D.urut.length-1],b=u%10>3?u+7:u+1;o=D.urut.map((v,i)=>[v,D.periode[i]]);o.push([b,`TW ${["I","II","III","IV"][b%10-1]} ${Math.floor(b/10)} (baru)`]);kini=D.urut[m]}
+function isiPeriode(pakai){if(kSimpan.inm)return $("sPer").innerHTML=`<option value="${kiPer()}">${namaPer(kiBulan)}</option>`;const th=semuaTahunan(kSimpan);let o,kini;
+  if(th){const y=[...new Set(TABEL.filter(tahunan).flatMap(n=>T[n].baris.map(b=>b[kol(n,"tahun")])).filter(ada))];o=[...new Set([...y,...D.urut.map(thn)])].sort((a,b)=>a-b);o.push(o[o.length-1]+1);o=o.map((v,i)=>[v,"Tahun "+v+(i===o.length-1?" (baru)":"")]);kini=thn(D.urut[m])}
+  else{const u=D.urut[D.urut.length-1],b=sub(u)>11?u+89:u+1;o=D.urut.map((v,i)=>[v,D.periode[i]]);o.push([b,namaPer(b)+" (baru)"]);kini=D.urut[m]}
   $("sPer").innerHTML=o.map(([v,t])=>`<option value="${v}">${t}</option>`).join("");$("sPer").value=pakai||kini}
 const dgn=v=>v===""||v===undefined?"–":ada(v)?g(v,4):esc(v);
-function ringkas(){const p=+$("sPer").value,{t,daftar}=kSimpan.inm?terapkanInm():terapkan(kSimpan,p),ubahan=daftar.filter(x=>x.lama!==x.baru),B=hitung(t),cari=d=>p>9999?d.urut.indexOf(p):d.urut.map(u=>Math.floor(u/10)).lastIndexOf(p),i=cari(D),j=cari(B);
+function ringkas(){const p=+$("sPer").value,{t,daftar}=kSimpan.inm?terapkanInm():terapkan(kSimpan,p),ubahan=daftar.filter(x=>x.lama!==x.baru),B=hitung(t),cari=d=>p>9999?d.urut.indexOf(p):d.urut.map(thn).lastIndexOf(p),i=cari(D),j=cari(B);
   const dampak=D.kpi.map(k=>[k,i<0?null:D.nilai[k.id][i],j<0?null:(B.nilai[k.id]||[])[j]]).filter(([,a,b])=>a!==b),total=(d,x)=>{const s=D;if(x<0)return null;D=d;try{return skorT(x)}finally{D=s}};
   const luar=kSimpan.inm?[]:[...daunRumus(D.pohon[kSimpan.id],new Map).values()].filter(a=>!namaKolom(a));
   const baca=(d,x)=>{if(x<0)return[];const s=D;D=d;try{return INM.map(y=>inmNilai(hitInm(y,x)))}finally{D=s}},ia=kSimpan.inm?baca(D,i):[],ib=kSimpan.inm?baca(B,j):[],di=INM.map((x,z)=>[x,ia[z]||"–",ib[z]||"–"]).filter(z=>z[1]!==z[2]),lihat=kSimpan.inm?ubahan:daftar;
-  $("sIsi").innerHTML=(lihat.length?`<table><thead><tr><th>Data</th><th class="r">Sekarang</th><th class="r">Menjadi</th></tr></thead><tbody>${lihat.map(x=>`<tr><td>${esc(label(x.c))}${x.n!=="INM"&&tahunan(x.n)&&p>9999?' <span class="muted">(setahun)</span>':""}</td><td class="r">${dgn(x.lama)}</td><td class="r">${x.lama===x.baru?'<span class="muted">Tetap</span>':`<b>${dgn(x.baru)}</b>`}</td></tr>`).join("")}</tbody></table>`:"")+
-    (di.length?`<h3>INM ${namaTw(p)} yang ikut berubah</h3><ul class="list">${di.map(([x,a,b])=>`<li><span>${esc(inmNama(x))}</span><span>${a} → <b>${b}</b></span></li>`).join("")}</ul>`:"")+
+  $("sIsi").innerHTML=(lihat.length?`<table><thead><tr><th>Data</th><th class="r">Sekarang</th><th class="r">Menjadi</th></tr></thead><tbody>${lihat.map(x=>`<tr><td>${esc(label(x.c))}${tahunan(x.n)&&p>9999?' <span class="muted">(setahun)</span>':""}</td><td class="r">${dgn(x.lama)}</td><td class="r">${x.lama===x.baru?'<span class="muted">Tetap</span>':`<b>${dgn(x.baru)}</b>`}</td></tr>`).join("")}</tbody></table>`:"")+
+    (di.length?`<h3>INM ${namaPer(p)} yang ikut berubah</h3><ul class="list">${di.map(([x,a,b])=>`<li><span>${esc(inmNama(x))}</span><span>${a} → <b>${b}</b></span></li>`).join("")}</ul>`:"")+
     (luar.length?`<p class="muted" style="margin-top:12px">Tidak ikut disimpan karena milik periode lain: ${luar.map(namaIsian).join(", ")}.</p>`:"")+
     (!ubahan.length?`<p style="margin-top:12px">Angkanya sudah sama dengan data yang tersimpan.</p>`:dampak.length?`<h3>KPI yang ikut berubah</h3><ul class="list">${dampak.map(([k,a,b])=>`<li><span>${esc(k.nama)}</span><span>${teks(k,a)} → <b>${teks(k,b)}</b></span></li>`).join("")}<li><span>Skor kinerja total</span><span>${skor(total(D,i))} → <b>${skor(total(B,j))}</b></span></li></ul>`:"")+
-    (t.baru?`<p class="muted" style="margin-top:12px">Data untuk ${p>9999?"triwulan":"tahun"} ini belum ada, jadi baris baru akan dibuat. Isi juga data KPI lain agar skornya lengkap.</p>`:"")+(bisaSimpan?"":`<p style="margin-top:12px">Penyimpanan belum aktif. Pemilik perlu membuka Google Sheets, lalu memilih Dashboard BSC > Atur kode edit.</p>`);
+    (t.baru?`<p class="muted" style="margin-top:12px">Data untuk ${p>9999?tampilan:"tahun"} ini belum ada, jadi baris baru akan dibuat. Isi juga data KPI lain agar skornya lengkap.</p>`:"")+(bisaSimpan?"":`<p style="margin-top:12px">Penyimpanan belum aktif. Pemilik perlu membuka Google Sheets, lalu memilih Dashboard BSC > Atur kode edit.</p>`);
   $("sSimpan").disabled=menyimpan||!ubahan.length||!bisaSimpan;$("sKodeL").hidden=!bisaSimpan;return{t,ubahan,p}}
 $("sPer").onchange=()=>{$("sPesan").textContent="";ringkas()};
 $("sBatal").onclick=()=>{if(!menyimpan)$("simpanData").close()};
@@ -645,7 +655,7 @@ $("sForm").onsubmit=e=>{e.preventDefault();if(menyimpan)return;const{t,ubahan,p}
   const sibuk=b=>{menyimpan=b;$("sSimpan").textContent=b?"Menyimpan…":"Simpan ke Google Sheets";$("sSimpan").disabled=$("sPer").disabled=$("sBatal").disabled=b};sibuk(true);$("sPesan").textContent="";
   const batal=x=>{sibuk(false);$("sPesan").textContent=x};
   google.script.run.withSuccessHandler(d=>{sibuk(false);$("simpanData").close();if(kSimpan.inm)inmUbah.clear();$("kode").value=$("sKode").value;mulai(d);if(!D)return;
-      const i=p>9999?D.urut.indexOf(p):D.urut.map(u=>Math.floor(u/10)).lastIndexOf(p);if(i>=0){m=i;$("per").value=i;render();pratinjau()}beriKabar("Tersimpan ke Google Sheets. Semua skor sudah diperbarui.")})
+      const i=p>9999?D.urut.indexOf(p):D.urut.map(thn).lastIndexOf(p);if(i>=0){m=i;$("per").value=i;render();pratinjau()}beriKabar("Tersimpan ke Google Sheets. Semua skor sudah diperbarui.")})
     .withFailureHandler(x=>{const s=galat(x);if(!/sudah berubah/.test(s))return batal(s);
       // Orang lain baru saja mengubah data: ambil yang terbaru, lalu minta diperiksa lagi
       google.script.run.withSuccessHandler(d=>{mulai(d);if(!D||(!kSimpan.inm&&(!K(kSimpan.id)||K(kSimpan.id).salah))){sibuk(false);return $("simpanData").close()}if(!kSimpan.inm)kSimpan=K(kSimpan.id);isiPeriode(p);batal("Data di Google Sheets baru saja diubah orang lain. Rincian di atas sudah diperbarui. Periksa lagi, lalu simpan.");ringkas()}).withFailureHandler(y=>batal(galat(y))).getDashboard()})
@@ -654,16 +664,19 @@ $("sForm").onsubmit=e=>{e.preventDefault();if(menyimpan)return;const{t,ubahan,p}
 /* ---------- Menu Edit ---------- */
 const kol=(t,c)=>T[t].judul.indexOf(c);
 function tambahKolom(t,c,isi){T[t].judul.push(c);T[t].baris.forEach((b,i)=>b.push(isi(i)))}
+/* Sheet versi lama berisi data per triwulan. Angkanya dibagi ke tiga bulan menurut jumlah hari, jumlahnya tetap sama. */
+function pecahBulan(t){ const h = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], a = t.judul.indexOf('triwulan'), y = t.judul.indexOf('tahun'); const baris = []; t.baris.forEach(function (r) { const q = r[a]; if ([1, 2, 3, 4].indexOf(q) < 0) return; const hari = [0, 1, 2].map(function (i) { const b = (q - 1) * 3 + i; return b === 1 && r[y] % 4 === 0 ? 29 : h[b]; }), jml = hari[0] + hari[1] + hari[2]; [0, 1, 2].forEach(function (i) { const lalu = hari.slice(0, i).reduce(function (s, x) { return s + x; }, 0) / jml, kini = lalu + hari[i] / jml; baris.push(r.map(function (x, c) { const n = t.judul[c]; if (n === 'triwulan') return (q - 1) * 3 + i + 1; if (n === 'tahun' || n === 'jumlah_tt' || typeof x !== 'number') return x; if (n === 'ikm_rata_unsur') return i ? '' : x; const p = Number.isInteger(x) ? 1 : 100; return (Math.round(x * kini * p + 1e-7) - Math.round(x * lalu * p + 1e-7)) / p; })); }); }); return { judul: t.judul.map(function (n) { return n === 'triwulan' ? 'bulan' : n; }), baris: baris }; }
 function lengkapi(){ // Google Sheets versi lama belum punya kolom formula dan bobot
   if(kol("KPI","formula")<0)tambahKolom("KPI","formula",i=>RUMUS_BAWAAN[T.KPI.baris[i][kol("KPI","id")]]||"");
   if(kol("KPI","bobot")<0)tambahKolom("KPI","bobot",()=>1);
+  TABEL.forEach(n=>{if(kol(n,"triwulan")>=0&&kol(n,"bulan")<0)T[n]=pecahBulan(T[n])});
   if(!T.INM)T.INM={judul:["tahun","bulan",...INM.filter(x=>!x.dari).flatMap(x=>[x.id+"_num",x.id+"_den"])],baris:[]}}
 const setAtur=(k,v)=>{const a=kol("Pengaturan","kunci"),b=kol("Pengaturan","nilai");let r=T.Pengaturan.baris.find(x=>x[a]===k);if(!r){r=T.Pengaturan.judul.map(()=>"");r[a]=k;T.Pengaturan.baris.push(r)}r[b]=v};
 const setKpi=(c,v)=>{T.KPI.baris[pilih._i][kol("KPI",c)]=v};
 const berubah=()=>JSON.stringify(T)!==asli;
 /* Hitung ulang dari T. Dipanggil setiap ada isian yang berubah, sehingga hasilnya langsung terlihat. */
 function ubah(){
-  const baru=hitung(T);if(!baru.periode.length||!baru.kpi.length)return kabar("Harus ada minimal satu triwulan dan satu KPI.",true),false;
+  const baru=hitung(T);if(!baru.periode.length||!baru.kpi.length)return kabar("Harus ada minimal satu bulan dan satu KPI.",true),false;
   const p=D&&D.periode[m],i=pilih&&pilih._i;D=baru;m=D.periode.indexOf(p);if(m<0)m=D.periode.length-1;
   pilih=D.kpi.find(k=>k._i===i)||D.kpi[0];
   $("per").innerHTML=D.periode.map((x,n)=>`<option value="${n}">${x}</option>`).join("");$("per").value=m;
@@ -680,7 +693,7 @@ function renderRumus(){
   <div class="penuh hasil" id="hasil" aria-live="polite"></div>
   <div class="penuh aksi"><button class="btn" id="rBawaan"${RUMUS_BAWAAN[pilih.id]?"":" hidden"}>Pakai rumus bawaan</button><button class="btn" id="rTren">Lihat tren KPI</button></div>
   <details class="penuh"><summary>Sisipkan data atau fungsi ke rumus</summary>${Object.entries(grup).map(([s,c])=>`<p class="muted">${esc(NAMA_TABEL[s])}</p><div class="chips">${c.map(x=>`<button class="btn kecil" data-sisip="${esc(x)}" title="${esc(label(x))}">${esc(x)}</button>`).join("")}</div>`).join("")}
-  <p class="muted">Fungsi. Pisahkan isinya dengan titik koma (;) dan pakai koma untuk desimal.</p><div class="chips">${[["lalu()","nilai triwulan sama tahun lalu"],["sebelumnya()","nilai triwulan sebelumnya"],["kumulatif()","jumlah sejak triwulan I"],["terakhir()","nilai terakhir yang tersedia"],["rata(;)","rata-rata"],["jumlah(;)","penjumlahan"],["min(;)","nilai terkecil"],["maks(;)","nilai terbesar"],["bulat(;)","pembulatan"],["jika(;;)","jika(syarat; hasil benar; hasil salah)"]].map(([x,t])=>`<button class="btn kecil" data-sisip="${x}" title="${t}">${x}</button><span class="muted">${t}</span>`).join("")}</div></details>
+  <p class="muted">Fungsi. Pisahkan isinya dengan titik koma (;) dan pakai koma untuk desimal.</p><div class="chips">${[["lalu()","nilai periode sama tahun lalu"],["sebelumnya()","nilai periode sebelumnya"],["kumulatif()","jumlah sejak awal tahun"],["terakhir()","nilai terakhir yang tersedia"],["rata(;)","rata-rata"],["jumlah(;)","penjumlahan"],["min(;)","nilai terkecil"],["maks(;)","nilai terbesar"],["bulat(;)","pembulatan"],["jika(;;)","jika(syarat; hasil benar; hasil salah)"]].map(([x,t])=>`<button class="btn kecil" data-sisip="${x}" title="${t}">${x}</button><span class="muted">${t}</span>`).join("")}</div></details>
   ${F("Nama KPI","nama")}<label>Perspektif<select data-f="perspektif">${opsi(Object.fromEntries(PERS.map(p=>[p[0],p[0]])),v("perspektif"))}</select></label>
   ${F("Sasaran","sasaran")}${F("Penjelasan rumus di dashboard","rumus")}
   <label>Cara menilai<select data-f="arah">${opsi(ARAH,pilih.arah)}</select></label>${F("Satuan","satuan")}
@@ -707,13 +720,13 @@ function yakin(b,fn){ // tindakan yang menghapus sesuatu perlu dua kali klik
 function kpiBaru(){let n=1;while(K("kpi_baru_"+n))n++;const d={id:"kpi_baru_"+n,nama:"KPI baru "+n,perspektif:pilih.perspektif,sasaran:"Sasaran baru",satuan:"%",arah:"min",jenis:"Lead",bobot:1};
   T.KPI.baris.push(T.KPI.judul.map(j=>d[j]??""));pilih={_i:T.KPI.baris.length-1};ubah();renderRumus();$("rumus").focus()}
 function hapusKpi(){if(D.kpi.length<2)return kabar("Minimal harus ada satu KPI.",true);T.KPI.baris.splice(pilih._i,1);pilih=null;ubah();renderRumus()}
-function barisBaru(){const t=$("pilihTabel").value,d=T[t],a=kol(t,"tahun"),z=t==="INM"?12:4,q=kol(t,t==="INM"?"bulan":"triwulan"),b=d.judul.map(()=>""),l=[...d.baris].filter(r=>ada(r[a])).sort((x,y)=>(x[a]*100+(x[q]||0))-(y[a]*100+(y[q]||0))).pop();
+function barisBaru(){const t=$("pilihTabel").value,d=T[t],a=kol(t,"tahun"),z=12,q=kol(t,"bulan"),b=d.judul.map(()=>""),l=[...d.baris].filter(r=>ada(r[a])).sort((x,y)=>(x[a]*100+(x[q]||0))-(y[a]*100+(y[q]||0))).pop();
   if(l){if(q<0)b[a]=l[a]+1;else{b[a]=l[q]>=z?l[a]+1:l[a];b[q]=l[q]>=z?1:l[q]+1}}d.baris.push(b);ubah();renderData();$("tabelData").querySelector("tbody tr:last-child td:nth-child("+(q<0?2:3)+") input").focus()}
 function hapusBaris(r){const d=T[$("pilihTabel").value],b=d.baris.splice(r,1)[0];if(!ubah())d.baris.splice(r,0,b);renderData()}
 function kolomBaru(){const t=$("pilihTabel").value,n=$("namaKolom").value.trim().toLowerCase().replace(/\s+/g,"_");
   if(t==="INM")return kabar("Kolom INM mengikuti 13 indikator PMK 30/2022, jadi tidak bisa ditambah.",true);
   if(!/^[a-z_][a-z0-9_]*$/.test(n))return kabar("Nama data harus diawali huruf dan hanya memakai huruf, angka, atau garis bawah.",true);
-  if(D.kolom[n]||FUNGSI[n]||K(n)||n==="tahun"||n==="triwulan")return kabar(`Nama "${n}" sudah dipakai.`,true);
+  if(D.kolom[n]||FUNGSI[n]||K(n)||["tahun","bulan","triwulan"].includes(n))return kabar(`Nama "${n}" sudah dipakai.`,true);
   tambahKolom(t,n,()=>"");$("namaKolom").value="";ubah();renderData();renderRumus();kabar(`Data "${n}" ditambahkan. Isi angkanya, lalu pakai di rumus.`)}
 function simpan(){const lama=JSON.parse(asli),kirim={};Object.keys(T).forEach(n=>{if(JSON.stringify(T[n])!==JSON.stringify(lama[n]))kirim[n]=T[n]});
   if(!$("kode").value)return kabar("Isi kode edit dulu.",true),$("kode").focus();
@@ -743,7 +756,7 @@ function renderMini(){ // isian mengikuti rumus KPI, sama dengan menu Kalkulator
   const y=mInm();if(!y&&!K(miniId))miniId=D.kpi[0].id;$("mKpi").value=miniId;if(y){$("mKf").innerHTML=kiIsian(y);return sinkronInm()}const k=miniKpi();
   $("mKf").innerHTML=k?[...daunRumus(D.pohon[k.id],new Map)].map(([x,a])=>`<label>${namaIsian(a)}<input type="text" inputmode="decimal" autocomplete="off" data-isi="${esc(x)}" value="${esc(tulis(isian[x]??""))}"></label>`).join(""):"";hitMiniKpi()}
 function hitMiniKpi(){const y=mInm();if(y){const h=kiHitung(y);$("mAmbil").disabled=$("mKosong").disabled=false;
-    return $("mKeluar").innerHTML=(h.c===null?`<p class="num">–</p><p>${h.ket||"Lengkapi angka"}</p>`:`<p class="num">${inmNilai(h)}</p><p>${cap(h.c)} &nbsp; <span class="muted">Target ${inmTarget(y)}</span></p>`)+`<p class="muted" style="margin-top:6px">Data ${y.dari?namaTw(kiTw()):namaBulan(kiBulan)}</p>`}
+    return $("mKeluar").innerHTML=(h.c===null?`<p class="num">–</p><p>${h.ket||"Lengkapi angka"}</p>`:`<p class="num">${inmNilai(h)}</p><p>${cap(h.c)} &nbsp; <span class="muted">Target ${inmTarget(y)}</span></p>`)+`<p class="muted" style="margin-top:6px">Data ${namaPer(kiBulan)}</p>`}
   const k=miniKpi(),o=$("mKeluar"),el=[...$("mKf").querySelectorAll("[data-isi]")];$("mAmbil").disabled=$("mKosong").disabled=!el.length;
   if(!k){o.innerHTML=K(miniId)?`Rumus belum benar. ${esc(K(miniId).salah)}`:"";return}
   el.forEach(e=>e.setAttribute("aria-invalid",isian[e.dataset.isi]!==""&&isian[e.dataset.isi]!==undefined&&!ada(isian[e.dataset.isi])));
@@ -817,8 +830,8 @@ document.querySelectorAll('.view [role="tablist"]').forEach(l=>{const id=l.close
    Ditawarkan sekali saat situs pertama kali dibuka di perangkat ini. Bisa dibuka lagi lewat tombol Panduan. */
 const PANDUAN=[ // menu, tab, bagian yang disorot, judul, isi
   ["ringkasan","skor","menu","Enam menu utama","Pindah halaman lewat menu ini. Sebagian besar menu dibagi lagi menjadi tab di bawahnya."],
-  ["ringkasan","skor","perL","Pilih periode","Pilih triwulan yang ingin dilihat. Skor, Pohon KPI, dan Data KPI ikut berubah."],
-  ["ringkasan","skor","scores","Baca skor kinerja","Angka terbesar adalah skor total. Kartu lainnya menunjukkan skor tiap perspektif. Tanda ▲ dan ▼ menunjukkan perubahan dari triwulan lalu."],
+  ["ringkasan","skor","perL","Pilih periode","Pilih bulan yang ingin dilihat. Semua menu ikut berubah. Untuk melihat gabungan tiga bulan, ganti Tampilan di sebelahnya ke Per triwulan."],
+  ["ringkasan","skor","scores","Baca skor kinerja","Angka terbesar adalah skor total. Kartu lainnya menunjukkan skor tiap perspektif. Tanda ▲ dan ▼ menunjukkan perubahan dari bulan lalu."],
   ["pohon","pohon","tree","Lihat hubungan antar-KPI","Pohon ini menunjukkan perspektif mana yang mendorong perspektif lain. Pilih kotak KPI untuk membuka grafik trennya."],
   ["data","d0","dk0","Bandingkan dengan target","Tabel ini memuat capaian, target, dan status. Hijau berarti sesuai rencana, Kuning perlu perhatian, dan Merah perlu tindakan segera."],
   ["inm","medis","medisRing","Lihat mutu pelayanan","Menu INM memuat 13 Indikator Nasional Mutu dari PMK 30/2022, lengkap dengan grafik, tabel, dan urutan prioritas perbaikannya."],
@@ -849,7 +862,7 @@ addEventListener("scroll",sorot,{passive:true});addEventListener("resize",sorot)
 /* ---------- Mulai: memuat, kosong, gagal ---------- */
 const galat=e=>String(e&&e.message||e).replace(/^(\w*Error|Exception): /,"");
 let nomor=0,jam=[],dimuat="";
-const tampil=x=>{["muat","keadaan","app"].forEach(i=>$(i).hidden=i!==x);$("perL").hidden=$("fab").hidden=$("bukaPandu").hidden=x!=="app";$("segar").hidden=x!=="app";if(x!=="app"){tutupPandu(true);mini.hidden=true;$("warn").hidden=true}};
+const tampil=x=>{["muat","keadaan","app"].forEach(i=>$(i).hidden=i!==x);$("tamL").hidden=$("perL").hidden=$("fab").hidden=$("bukaPandu").hidden=x!=="app";$("segar").hidden=x!=="app";if(x!=="app"){tutupPandu(true);mini.hidden=true;$("warn").hidden=true}};
 const keadaan=(j,isi)=>{$("keadaan").innerHTML=`<div><h2>${j}</h2>${isi}<div class="aksi"><button class="btn utama" id="cobaLagi">Coba lagi</button></div></div>`;$("cobaLagi").onclick=muat;tampil("keadaan")};
 function selesai(){jam.forEach(clearTimeout);$("reload").disabled=false;$("reload").textContent="Muat ulang data";$("app").removeAttribute("aria-busy");$("gagalUlang").hidden=true}
 function mulai(d){
@@ -857,7 +870,7 @@ function mulai(d){
   nomor++; // jawaban lama yang datang terlambat tidak boleh menimpa data ini
   const nilaiIsi=k=>{const v=D.ev(k[0]==="["?JSON.parse(k):["v",k],m);return v===null?"":+v.toPrecision(12)},ikut=D?Object.keys(isian).filter(k=>isian[k]!==""&&isian[k]===nilaiIsi(k)&&document.activeElement?.dataset?.isi!==k):[];
   T=t;versi=d.versi;bisaSimpan=d.bisaSimpan;lengkapi();asli=JSON.stringify(T);const h=hitung(T);
-  if(!h.periode.length||!h.kpi.length){D=null;return keadaan("Belum ada data untuk ditampilkan",`<p>Dashboard terhubung ke Google Sheets, tetapi ${kosongSheet.length?"sheet ini masih kosong: <b>"+kosongSheet.map(esc).join(", ")+"</b>":"belum ada baris dengan tahun dan triwulan yang benar"}.</p><ol><li>Buka Google Sheets dashboard ini.</li><li>${h.kpi.length?"Isi minimal satu triwulan di sheet Keuangan, Pelanggan, atau RawatInap.":"Isi daftar KPI di sheet KPI."}</li><li>Kembali ke sini, lalu pilih Coba lagi.</li></ol>`)}
+  if(!h.periode.length||!h.kpi.length){D=null;return keadaan("Belum ada data untuk ditampilkan",`<p>Dashboard terhubung ke Google Sheets, tetapi ${kosongSheet.length?"sheet ini masih kosong: <b>"+kosongSheet.map(esc).join(", ")+"</b>":"belum ada baris dengan tahun dan bulan yang benar"}.</p><ol><li>Buka Google Sheets dashboard ini.</li><li>${h.kpi.length?"Isi minimal satu bulan di sheet Keuangan, Pelanggan, atau RawatInap.":"Isi daftar KPI di sheet KPI."}</li><li>Kembali ke sini, lalu pilih Coba lagi.</li></ol>`)}
   const id=pilih&&pilih.id;pilih=h.kpi.find(k=>k.id===id)||h.kpi.find(k=>k.id==="pobo")||h.kpi[0];
   dimuat=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});tampil("app");ubah();ikut.forEach(k=>isian[k]=nilaiIsi(k));if(ikut.length)sinkron();renderEdit();amati();segar();tawarkan()}
 function gagal(e){
@@ -895,6 +908,9 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 $("tema").onclick=gantiTema;pasangTema();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ke]");if(!b)return;if(b.dataset.tabel){$("pilihTabel").value=b.dataset.tabel;renderData()}menu("edit",b.dataset.ke||undefined)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-inm]");if(b)menu("inm",b.dataset.inm)});
+$("tam").onchange=e=>{ // tetap di waktu yang sama: bulan terakhir triwulan itu, atau triwulan yang memuat bulan itu
+  const u=D.urut[m];tampilan=e.target.value;const tuju=tampilan==="bulan"?thn(u)*100+sub(u)*3:kunciPer(u);
+  Object.keys(isian).forEach(k=>delete isian[k]);if(!inmUbah.size)kiBulan=null;D=hitung(T);m=Math.max(0,D.urut.findLastIndex(x=>x<=tuju));ubah();renderRumus()};
 $("per").onchange=e=>{m=+e.target.value;if(!inmUbah.size){kiBulan=null;renderKInm()}render();pratinjau()};
 $("draf").onclick=()=>menu("edit");
 document.querySelectorAll(".pilihKpi").forEach(s=>s.onchange=()=>{pilih=K(s.value);render();renderRumus()});
